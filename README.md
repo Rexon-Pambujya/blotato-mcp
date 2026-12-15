@@ -96,7 +96,8 @@ Or add the server manually with your client's own command:
 
 | Client | Command or configuration |
 | --- | --- |
-| Claude Code | `claude mcp add --transport http blotato https://mcp.blotato.com/mcp`, then run `/mcp` in a session to authenticate |
+| Claude Code, with content skills | `/plugin marketplace add blotato/blotato-mcp`, then `/plugin install blotato@blotato`, then run `/mcp` to authenticate |
+| Claude Code, server only | `claude mcp add --transport http blotato https://mcp.blotato.com/mcp`, then run `/mcp` in a session to authenticate |
 | Claude.ai, Desktop, and Cowork | **Customize → Connectors → Browse connectors**, then search for **Blotato** |
 | ChatGPT.com, Desktop, and Codex | **Plugins**, then search for **Blotato** and choose **Install plugin** |
 | Codex CLI | `codex mcp add blotato --url https://mcp.blotato.com/mcp`, then `codex mcp login blotato` |
@@ -139,6 +140,29 @@ Once connected, you can run tasks like these from your client.
 > A publish call returns a receipt, not proof that the post went live. Ask your client to check the post with `blotato_get_post_status`. Scheduled posts report `scheduled` until their time comes.
 
 For more, see [Example prompts](https://help.blotato.com/start-with-an-ai-agent/mcp/examples).
+
+---
+
+## Content skills
+
+The [`skills/`](skills/) folder holds content skills that teach your AI client how to write, grade, and schedule posts with Blotato. In Claude Code, install the plugin from [Quick start](#quick-start) to get them along with the server.
+
+| Skill | What it does |
+| --- | --- |
+| [`content-coach`](skills/content-coach/SKILL.md) | Takes a beginner from "I don't know what to post" to a scheduled post |
+| [`brand-brief`](skills/brand-brief/SKILL.md) | Captures what you sell, who buys, your strong opinion, and your voice |
+| [`viral-hooks`](skills/viral-hooks/SKILL.md) | Picks and fills in a proven hook from a library of 100 |
+| [`post-writer`](skills/post-writer/SKILL.md) | Writes a full post for one platform, then grades and improves it |
+| [`post-grader`](skills/post-grader/SKILL.md) | Scores a draft out of 10 and lists the top 3 fixes |
+| [`repurpose`](skills/repurpose/SKILL.md) | Turns a blog post, newsletter, or transcript into a week of posts |
+| [`post-scheduler`](skills/post-scheduler/SKILL.md) | Publishes or schedules an approved post through Blotato |
+| [`automate-twitter`](skills/automate-twitter/SKILL.md) | Walks a beginner through their first scheduled X post |
+| [`automate-instagram`](skills/automate-instagram/SKILL.md) | Walks a beginner through their first scheduled Reel and a comment-to-DM automation |
+| [`automate-facebook`](skills/automate-facebook/SKILL.md) | Walks a beginner through their first scheduled Page Reel and a comment-to-DM automation |
+| [`automate-youtube`](skills/automate-youtube/SKILL.md) | Walks a beginner through their first scheduled YouTube Short |
+| [`automate-linkedin`](skills/automate-linkedin/SKILL.md) | Walks a beginner through their first scheduled LinkedIn video |
+
+Skills never publish without your approval. When your client can save files, the brand brief is saved as `brand-brief.md` in your working folder. Otherwise, save it to your project's files or instructions so your client can find it next time.
 
 ---
 
@@ -291,6 +315,8 @@ The server itself runs as a hosted service at `mcp.blotato.com` and isn't part o
 | [`server.json`](server.json) | Entry for the [MCP Registry](https://registry.modelcontextprotocol.io/?q=blotato) (`com.blotato/mcp`) |
 | [`mcp.json`](mcp.json) | Portable MCP server config |
 | [`.mcp.json`](.mcp.json) | Native MCP config for clients such as Claude Code |
+| [`.claude-plugin/`](.claude-plugin/) | Claude Code plugin and marketplace manifests |
+| [`skills/`](skills/) | Content skills for writing, grading, and scheduling posts |
 | [`images/`](images/) | Blotato brand assets |
 
 ---

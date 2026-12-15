@@ -1,0 +1,16 @@
+{
+  "name": "blotato",
+  "owner": {
+    "name": "Blotato",
+    "email": "support@blotato.com",
+    "url": "https://www.blotato.com"
+  },
+  "description": "Official Blotato plugins for Claude Code.",
+  "plugins": [
+    {
+      "name": "blotato",
+      "source": "./",
+      "description": "Blotato offers social media APIs for AI agents to schedule posts, comment-to-DM automations, and analytics. Includes content skills to build a brand brief, write viral hooks and posts, grade and repurpose them, and schedule them."
+    }
+  ]
+}

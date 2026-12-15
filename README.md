@@ -42,7 +42,7 @@ Blotato offers social media APIs for AI agents, helping businesses and agencies 
 
 Use Blotato to grow your business, automate marketing, sell smarter by turning engagement into sales, and save 20+ hours per week. Easily post content across all platforms, respond to comments and messages, set up DM automations to send LINK when someone comments WORD, and track analytics to see what's working.
 
-Blotato supports all major social media platforms, including Facebook, Instagram, TikTok, YouTube, X Twitter, LinkedIn, Threads, Pinterest, Bluesky, Slack, and Discord - including stories and trial reels. Blotato is designed to work with all AI agents, plus unlimited whitelabeling for agencies.
+Blotato supports all major social media platforms, such as Instagram, TikTok, YouTube, and 20+ other platforms - including support for stories and trial reels. Blotato is designed to work with all AI agents, plus unlimited whitelabeling for agencies.
 
 ---
 
@@ -157,6 +157,8 @@ For more, see [Example prompts](https://help.blotato.com/start-with-an-ai-agent/
 | Bluesky | ✅ | ✅ | - | - | - |
 | Slack | ✅ | - | - | - | - |
 | Discord | ✅ | - | - | - | - |
+| Google Business Profile | ✅ | - | - | - | - |
+| Telegram | ✅ | - | - | - | - |
 
 ## Tools
 

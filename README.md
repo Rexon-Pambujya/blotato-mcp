@@ -101,6 +101,7 @@ Or add the server manually with your client's own command:
 | Claude.ai, Desktop, and Cowork | **Customize → Connectors → Browse connectors**, then search for **Blotato** |
 | ChatGPT.com, Desktop, and Codex | **Plugins**, then search for **Blotato** and choose **Install plugin** |
 | Codex CLI | `codex mcp add blotato --url https://mcp.blotato.com/mcp`, then `codex mcp login blotato` |
+| Hermes Agent | [Install the portable Blotato plugin](#install-in-hermes-agent) for the hosted server and content skills |
 | Cursor | Add the server to `~/.cursor/mcp.json` with a `blotato-api-key` header ([guide](https://help.blotato.com/start-with-an-ai-agent/mcp/setup#cursor)) |
 | VS Code | Add the server to `.vscode/mcp.json` with a `blotato-api-key` header ([guide](https://help.blotato.com/start-with-an-ai-agent/mcp/setup#vs-code)) |
 | Any other MCP client | Use the server URL `https://mcp.blotato.com/mcp` |
@@ -109,6 +110,44 @@ After setup, ask your client to list your connected Blotato accounts. A list of 
 
 > [!TIP]
 > For step-by-step setup for each client, see [Connect your AI client](https://help.blotato.com/start-with-an-ai-agent/mcp/setup). You can also open [Settings → API](https://my.blotato.com/settings/api) in Blotato for a client selector.
+
+---
+
+## Install in Hermes Agent
+
+Use a current [Hermes Agent](https://hermesagent.com/docs/developer-guide/plugins) release with Agent Plugins v1 support. Review the source and install the plugin from this repository.
+
+```sh
+hermes plugins install blotato/blotato-mcp
+hermes plugins enable blotato
+hermes mcp login blotato
+```
+
+Complete browser sign-in with your paid Blotato account. Start a fresh Hermes session and ask “Use Blotato to list my connected accounts. Show only the account names and platforms.” An empty list means sign-in worked and you can [connect a destination](https://my.blotato.com/accounts). To try the skills, ask “Draft a LinkedIn post from these release notes. Keep it in chat.”
+
+### API key alternative
+
+For API-key access, skip browser sign-in. Store `BLOTATO_API_KEY` in your active Hermes profile’s secret settings. Merge the following entry into the profile’s `config.yaml`. An existing native server named `blotato` takes precedence over the plugin server. Keep the approval setting in the override.
+
+```yaml
+mcp_servers:
+  blotato:
+    url: https://mcp.blotato.com/mcp
+    trust: untrusted
+    headers:
+      blotato-api-key: "${BLOTATO_API_KEY}"
+```
+
+Restart Hermes and repeat the account check. Keep the actual key out of chat, YAML, the repository and logs. If the wrong account appears, check the active profile and remove any obsolete override before reconnecting. See [Hermes MCP configuration](https://hermesagent.com/docs/user-guide/features/mcp).
+
+### Permissions and data
+
+* Hermes sends tool arguments to `https://mcp.blotato.com/mcp`. Browser authentication uses the authorization service advertised by that endpoint. Hermes manages the tokens. Blotato supplies the tools at runtime and can return private messages, comments, account details and analytics.
+* Approved uploads can send file bytes to a signed HTTPS storage URL returned by Blotato. Blotato can retrieve supplied URLs and send content to connected platforms. Publishing, replies and DM automations can reach real people. Scheduled posts and enabled automations may run later without another prompt. Media generation can spend credits.
+* The content skills can read material you select and save `brand-brief.md` in your working directory. They link to Blotato’s website, help center and account settings. The package adds no local server, background service or analytics script.
+* Review destinations, rights, messages, timing and costs before authorizing changes. The Hermes extension requests approval for write-capable tools. Use a supervised session for these operations.
+
+[Privacy policy](https://www.blotato.com/privacy-policy) · [Support](mailto:support@blotato.com)
 
 ---
 
@@ -314,6 +353,7 @@ The server itself runs as a hosted service at `mcp.blotato.com` and isn't part o
 | --- | --- |
 | [`server.json`](server.json) | Entry for the [MCP Registry](https://registry.modelcontextprotocol.io/?q=blotato) (`com.blotato/mcp`) |
 | [`mcp.json`](mcp.json) | Portable MCP server config |
+| [`plugin.json`](plugin.json) | Agent Plugins v1 manifest for Hermes Agent |
 | [`.mcp.json`](.mcp.json) | Native MCP config for clients such as Claude Code |
 | [`.claude-plugin/`](.claude-plugin/) | Claude Code plugin and marketplace manifests |
 | [`skills/`](skills/) | Content skills for writing, grading, and scheduling posts |

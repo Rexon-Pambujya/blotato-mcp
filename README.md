@@ -101,6 +101,7 @@ Or add the server manually with your client's own command:
 | Claude.ai, Desktop, and Cowork | **Customize → Connectors → Browse connectors**, then search for **Blotato** |
 | ChatGPT.com, Desktop, and Codex | **Plugins**, then search for **Blotato** and choose **Install plugin** |
 | Codex CLI | `codex mcp add blotato --url https://mcp.blotato.com/mcp`, then `codex mcp login blotato` |
+| Kiro | [Install the Blotato Power](#install-in-kiro) to get the MCP server and content skills together |
 | Cursor | Add the server to `~/.cursor/mcp.json` with a `blotato-api-key` header ([guide](https://help.blotato.com/start-with-an-ai-agent/mcp/setup#cursor)) |
 | VS Code | Add the server to `.vscode/mcp.json` with a `blotato-api-key` header ([guide](https://help.blotato.com/start-with-an-ai-agent/mcp/setup#vs-code)) |
 | Any other MCP client | Use the server URL `https://mcp.blotato.com/mcp` |
@@ -109,6 +110,36 @@ After setup, ask your client to list your connected Blotato accounts. A list of 
 
 > [!TIP]
 > For step-by-step setup for each client, see [Connect your AI client](https://help.blotato.com/start-with-an-ai-agent/mcp/setup). You can also open [Settings → API](https://my.blotato.com/settings/api) in Blotato for a client selector.
+
+---
+
+## Install in Kiro
+
+The Blotato Power bundles the hosted MCP server and [content skills](#content-skills). Kiro activates it when you mention Blotato or ask about tasks like scheduling a social media post.
+
+* **Kiro IDE** — Open **Powers → Add Custom Power → Import power from a repository URL**. Paste `https://github.com/blotato/blotato-mcp` and choose **Install**. For a local checkout, choose **Import power from a folder** and select the folder containing `plugin.json`.
+* **Kiro CLI** — [Download the repository ZIP](https://github.com/blotato/blotato-mcp/archive/refs/heads/main.zip) and extract it. From the parent directory, run `kiro-cli powers install ./blotato-mcp-main`. Kiro copies the folder, so use a clean export without local secrets or Git history.
+* **Kiro Web** — If Blotato appears in your catalog, open **Agent Config → Powers & MCP**, install the Power and choose **Authorize**. See [Kiro Web authentication](https://kiro.dev/docs/web/sandbox/mcp/#power-authentication-oauth).
+
+Ask Kiro to run this read-only check. Sign in to Blotato and approve access when prompted.
+
+> Use Blotato to list my connected social accounts.
+
+An account list, even an empty one, confirms the connection. To try a skill without publishing, ask “Use Blotato to draft a LinkedIn post about our latest release. Show me the draft here.”
+
+### Optional API key setup for Kiro IDE
+
+If you prefer an API key over browser sign-in, use a local checkout of the Power.
+
+1. Set `BLOTATO_API_KEY` in the environment where you run Kiro. Keep the key itself out of the repository.
+2. In [`mcp.json`](mcp.json), add `"headers": { "blotato-api-key": "${BLOTATO_API_KEY}" }` inside `mcpServers.blotato` alongside `url`.
+3. Import the folder as a custom Power, [approve the environment variable in Kiro](https://kiro.dev/docs/mcp/configuration/) and repeat the account check.
+
+### Privacy and responsible use
+
+Kiro sends tool inputs to Blotato and receives results that can include account details, comments and private messages. Share only the data needed for the task. Review generated claims, media rights, recipients and timing before approving an action. For comment-to-DM workflows, tell readers what a keyword will trigger and send only the requested follow-up. Avoid unsolicited bulk messages.
+
+See the [Blotato privacy policy](https://www.blotato.com/privacy-policy), [terms of service](https://www.blotato.com/terms-of-service) and [security reporting instructions](SECURITY.md). Contact [support@blotato.com](mailto:support@blotato.com) for help.
 
 ---
 
@@ -145,7 +176,7 @@ For more, see [Example prompts](https://help.blotato.com/start-with-an-ai-agent/
 
 ## Content skills
 
-The [`skills/`](skills/) folder holds content skills that teach your AI client how to write, grade, and schedule posts with Blotato. In Claude Code, install the plugin from [Quick start](#quick-start) to get them along with the server.
+The [`skills/`](skills/) folder holds content skills that teach your AI client how to write, grade, and schedule posts with Blotato. Install the [Claude Code plugin](#quick-start) or the [Kiro Power](#install-in-kiro) to get them along with the server.
 
 | Skill | What it does |
 | --- | --- |
@@ -313,6 +344,7 @@ The server itself runs as a hosted service at `mcp.blotato.com` and isn't part o
 | File | Purpose |
 | --- | --- |
 | [`server.json`](server.json) | Entry for the [MCP Registry](https://registry.modelcontextprotocol.io/?q=blotato) (`com.blotato/mcp`) |
+| [`plugin.json`](plugin.json) | Agent Plugins v1 manifest for the Kiro Power |
 | [`mcp.json`](mcp.json) | Portable MCP server config |
 | [`.mcp.json`](.mcp.json) | Native MCP config for clients such as Claude Code |
 | [`.claude-plugin/`](.claude-plugin/) | Claude Code plugin and marketplace manifests |
